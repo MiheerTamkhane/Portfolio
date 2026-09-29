@@ -1,64 +1,57 @@
-![Astro Nano](_astro_nano.png)
+# Miheer Tamkhane — Portfolio
 
-Astro Nano is a static, minimalist, lightweight, lightning fast portfolio and blog theme.
+Personal portfolio and blog for [Miheer Tamkhane](https://github.com/MiheerTamkhane), a frontend-focused software developer.
 
-Built with Astro, Tailwind and Typescript, an no frameworks.
+Built with [Astro](https://astro.build), Tailwind CSS, and TypeScript.
 
-It was designed as an even more minimal theme than my popular theme [Astro Sphere](https://github.com/markhorn-dev/astro-sphere)
+## Features
 
-## 🚀 Deploy your own
+- Blog, work experience, and projects
+- Markdown / MDX content collections
+- Light and dark theme
+- RSS feed and sitemap
+- Responsive, accessible layout
 
-[![Deploy with Vercel](_deploy_vercel.svg)](https://vercel.com/new/clone?repository-url=https://github.com/markhorn-dev/astro-nano)  [![Deploy with Netlify](_deploy_netlify.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/markhorn-dev/astro-nano)
+## Getting started
 
-## 📋 Features
+```bash
+npm install
+npm run dev
+```
 
-- ✅ 100/100 Lighthouse performance
-- ✅ Responsive
-- ✅ Accessible
-- ✅ SEO-friendly
-- ✅ Typesafe
-- ✅ Minimal style
-- ✅ Light/Dark Theme
-- ✅ Animated UI
-- ✅ Tailwind styling
-- ✅ Auto generated sitemap
-- ✅ Auto generated RSS Feed
-- ✅ Markdown support
-- ✅ MDX Support (components in your markdown)
+Dev server runs at `http://localhost:4321`.
 
-## 💯 Lighthouse score
-![Astro Nano Lighthouse Score](_lighthouse.png)
+## Commands
 
-## 🕊️ Lightweight
-No frameworks or added bulk
+| Command                   | Action                                      |
+| :------------------------ | :------------------------------------------ |
+| `npm install`             | Install dependencies                        |
+| `npm run dev`             | Start local dev server                      |
+| `npm run build`           | Build production site to `./dist/`          |
+| `npm run preview`         | Preview the production build locally        |
+| `npm run lint`            | Run ESLint                                  |
+| `npm run lint:fix`        | Auto-fix ESLint issues                      |
 
-## ⚡︎ Fast
-Rendered in ~40ms on localhost
+## Project structure
 
-## 📄 Configuration
+```
+src/
+  components/   UI components
+  content/      Blog, projects, and work (Markdown/MDX)
+  layouts/      Page layouts
+  pages/        Routes
+  styles/       Global CSS
+public/         Static assets
+```
 
-The blog posts on the demo serve as the documentation and configuration.
+Site metadata and social links live in `src/consts.ts`. When you deploy, set `site` in `astro.config.mjs` to your production URL (needed for sitemap and canonical links).
 
-## 💻 Commands
+## Content
 
-All commands are run from the root of the project, from a terminal:
+- **Blog** — `src/content/blog/`
+- **Projects** — `src/content/projects/`
+- **Work** — `src/content/work/`
 
-Replace npm with your package manager of choice. `npm`, `pnpm`, `yarn`, `bun`, etc
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run dev:network`     | Starts local dev server on local network         |
-| `npm run sync`            | Generates TypeScript types for all Astro modules.|
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run preview:network` | Preview build on local network                   |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-| `npm run lint`            | Run ESLint                                       |
-| `npm run lint:fix`        | Auto-fix ESLint issues                           |
-
-## 🏛️ License
+## License
 
 MIT
