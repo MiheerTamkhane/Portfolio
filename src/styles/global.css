@@ -1,14 +1,36 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Theme is class-based (html.dark) so the toggle can override the system preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Lora", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+}
+
+/*
+ * The original site's look, carried over unchanged except for accessibility:
+ *  - light-mode body text is black/60 instead of black/50, so it meets WCAG AA
+ *    contrast (4.5:1) on the slate-100 background;
+ *  - focus rings are visible;
+ *  - animated content is only hidden when JS runs and motion is allowed.
+ */
 
 html {
   overflow-y: scroll;
   color-scheme: light;
+  scroll-padding-top: 6rem; /* fixed header */
 }
 
 html.dark {
   color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 html,
@@ -20,17 +42,17 @@ body {
   @apply font-sans antialiased;
   @apply flex flex-col;
   @apply bg-slate-100 dark:bg-black;
-  @apply text-black/50 dark:text-white/75;
+  @apply text-black/60 dark:text-white/75;
 }
 
 header {
-  @apply fixed top-0 left-0 right-0 z-50 py-5;
+  @apply fixed top-0 right-0 left-0 z-50 py-5;
   @apply bg-gray-50/50 dark:bg-neutral-900/50;
-  @apply backdrop-blur-sm saturate-200;
+  @apply saturate-200 backdrop-blur-sm;
 }
 
 main {
-  @apply flex-1 py-28;
+  @apply flex-1 py-24;
 }
 
 footer {
@@ -38,9 +60,9 @@ footer {
 }
 
 article {
-  @apply max-w-full prose dark:prose-invert prose-img:mx-auto prose-img:my-auto;
+  @apply prose max-w-full dark:prose-invert prose-img:mx-auto prose-img:my-auto;
   @apply prose-headings:font-semibold prose-p:font-serif;
-  @apply prose-headings:text-black prose-headings:dark:text-white;
+  @apply prose-headings:text-black dark:prose-headings:text-white;
 }
 
 @layer utilities {
@@ -49,25 +71,36 @@ article {
     @apply decoration-black/15 dark:decoration-white/30;
     @apply transition-colors duration-300 ease-in-out;
   }
+
   article a:hover {
     @apply text-black dark:text-white;
     @apply decoration-black/25 dark:decoration-white/50;
   }
 }
 
-.animate {
-  @apply opacity-0 translate-y-3;
-  @apply transition-all duration-700 ease-out;
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-.animate.show {
-  @apply opacity-100 translate-y-0;
+/* Staggered fade-in. Content stays visible without JS or with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .animate {
+    @apply translate-y-3 opacity-0;
+    @apply transition-all duration-700 ease-out;
+  }
+
+  .js .animate.show {
+    @apply translate-y-0 opacity-100;
+  }
 }
 
 html #back-to-top {
-  @apply opacity-0 pointer-events-none;
+  @apply pointer-events-none opacity-0;
 }
 
-html.scrolled #back-to-top {
-  @apply opacity-100 pointer-events-auto;
+html.scrolled #back-to-top,
+html:not(.js) #back-to-top {
+  @apply pointer-events-auto opacity-100;
 }

@@ -4,9 +4,10 @@ description: "A Note keep application."
 date: "April 29 2022"
 demoURL: "https://remarque.netlify.app/"
 repoURL: "https://github.com/MiheerTamkhane/remarque"
+stack: ["React", "JavaScript", "CSS", "Mock REST backend"]
 ---
 
-# Remarque
+
 
 [Remarque](https://remarque.netlify.app/)(Note) is the best place to Note down quick thoughts
 or to save longer notes filled with

@@ -63,7 +63,7 @@ In this method
 
 \*Note: A parameter is a variable that has access inside a function. It is Declaration time term. An argument is a value which passed to the function when it gets invoked. It is the invocation time term. \*
 
-\*\*There is also a new Arrow function Expression but we will see that later. If you are still curious about them then this is a good read https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow\_functions \*\*
+\*\*There is also a new Arrow function Expression but we will see that later. If you are still curious about them then this is a good read: [Arrow functions on MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions).\*\*
 
 ## Callback Function
 

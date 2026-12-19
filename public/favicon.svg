@@ -1,1 +1,13 @@
-<svg width="256px" height="256px" viewBox="0 0 24.00 24.00" fill="none" xmlns="http://www.w3.org/2000/svg" transform="matrix(1, 0, 0, 1, 0, 0)rotate(270)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M19.9201 8.9502L13.4001 15.4702C12.6301 16.2402 11.3701 16.2402 10.6001 15.4702L4.08008 8.9502" stroke="#ffffff" stroke-width="2.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .bg { fill: #0b0d12; }
+    .m { stroke: #f5f5f4; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #f5f5f4; }
+      .m { stroke: #0b0d12; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="8" />
+  <path class="m" d="M8.5 22V10l7.5 8 7.5-8v12" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="24.5" cy="24.5" r="2.5" fill="#f97316" />
+</svg>

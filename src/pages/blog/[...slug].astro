@@ -1,47 +1,71 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
+import { render } from "astro:content";
+import { Image } from "astro:assets";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import FormattedDate from "@components/FormattedDate.astro";
-import { readingTime } from "@lib/utils";
 import BackToPrev from "@components/BackToPrev.astro";
+import { getPosts, type Post } from "@lib/data";
+import { readingTime } from "@lib/utils";
 
 export async function getStaticPaths() {
-  const posts = (await getCollection("blog"))
-    .filter(post => !post.data.draft)
-    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-  return posts.map((post) => ({
-    params: { slug: post.slug },
-    props: post,
-  }));
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: post }));
 }
-type Props = CollectionEntry<"blog">;
+
+type Props = Post;
 
 const post = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
+const { title, description, date, updatedDate, tags, cover, coverAlt } = post.data;
 ---
 
-<PageLayout title={post.data.title} description={post.data.description}>
+<PageLayout title={title} description={description} type="article" publishedTime={date}>
   <Container>
-    <div class="animate">
-      <BackToPrev href="/blog">
-        Back to blog
-      </BackToPrev>
+    <div class="animate mb-6">
+      <BackToPrev href="/blog">Back to blog</BackToPrev>
     </div>
-    <div class="space-y-1 my-10">
-      <div class="animate flex items-center gap-1.5">
-        <div class="font-base text-sm">
-          <FormattedDate date={post.data.date} />
-        </div>
-        &bull;
-        <div class="font-base text-sm">
-          {readingTime(post.body)}
-        </div>
+    <div class="mb-10 space-y-1">
+      <div class="animate flex flex-wrap items-center gap-1.5 text-sm">
+        <FormattedDate date={date} />
+        <span aria-hidden="true">&bull;</span>
+        <span>{readingTime(post.body ?? "")}</span>
+        {
+          updatedDate && (
+            <>
+              <span aria-hidden="true">&bull;</span>
+              <span>
+                Updated <FormattedDate date={updatedDate} />
+              </span>
+            </>
+          )
+        }
       </div>
-      <div class="animate text-2xl font-semibold text-black dark:text-white">
-        {post.data.title}
-      </div>
+      <h1 class="animate text-2xl font-semibold text-black dark:text-white">
+        {title}
+      </h1>
+      {
+        tags.length > 0 && (
+          <ul class="animate flex flex-wrap gap-1.5 pt-2" aria-label="Tags">
+            {tags.map((tag) => (
+              <li class="rounded border border-black/15 px-2 py-0.5 text-xs dark:border-white/20">{tag}</li>
+            ))}
+          </ul>
+        )
+      }
     </div>
+    {
+      cover && (
+        <Image
+          src={cover}
+          alt={coverAlt ?? ""}
+          class="animate mb-10 w-full rounded-lg"
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 768px) 728px, 100vw"
+          loading="eager"
+        />
+      )
+    }
     <article class="animate">
       <Content />
     </article>
