@@ -4,9 +4,15 @@ description: "A Bootstrap like CSS library."
 date: "feb 28 2022"
 demoURL: "https://crystal-ui.netlify.app/"
 repoURL: "https://github.com/MiheerTamkhane/CrystalUi"
+featured: true
+order: 3
+problem: "A lightweight CSS component library, so common UI pieces can be dropped into any page with a single stylesheet."
+contribution: "Designed and wrote the library and its documentation site."
+highlight: "Ships 15+ components (alerts, modals, navbars, grids, sliders and more) as plain CSS classes. I later used it to build the UI of Stalive."
+stack: ["HTML", "CSS", "JavaScript"]
 ---
 
-# Crystal Ui
+
 
 Crystal UI is an elegantly designed CSS Component Library integrated with pre-defined class styles for various frequently used components. Build your next UI faster ⏩ & magical ✨ with Crystal UI.
 

@@ -7,21 +7,39 @@ import { SITE } from "@consts";
 type Props = {
   title: string;
   description: string;
+  /** Use the title as-is instead of appending the site name. */
+  rawTitle?: boolean;
+  image?: string;
+  type?: "website" | "article";
+  publishedTime?: Date;
+  personSchema?: boolean;
 };
 
-const { title, description } = Astro.props;
+const { title, rawTitle = false, ...meta } = Astro.props;
+const fullTitle = rawTitle ? title : `${title} | ${SITE.FULL_NAME}`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" id="top">
   <head>
-    <Head title={`${title} | ${SITE.NAME}`} description={description} />
+    <Head title={fullTitle} {...meta} />
   </head>
   <body>
+    <!-- Invisible until focused with the keyboard. -->
+    <a
+      href="#main"
+      class="sr-only z-[60] rounded bg-black px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 dark:bg-white dark:text-black"
+    >
+      Skip to main content
+    </a>
     <Header />
-    <main>
+    <main id="main" tabindex="-1" class="outline-none">
       <slot />
     </main>
     <Footer />
+    <script>
+      import { initSite } from "../scripts/site";
+      initSite();
+    </script>
   </body>
 </html>

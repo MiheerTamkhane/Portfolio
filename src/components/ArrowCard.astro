@@ -1,15 +1,40 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { readingTime } from "@lib/utils";
 
 type Props = {
   entry: CollectionEntry<"blog"> | CollectionEntry<"projects">;
-}
+  /** Show date, reading time and tags (used on the Blog page). */
+  showMeta?: boolean;
+};
 
-const { entry } = Astro.props;
+const { entry, showMeta = false } = Astro.props;
+const tags = entry.collection === "blog" ? entry.data.tags : [];
 ---
 
-<a href={`/${entry.collection}/${entry.slug}`} class="relative group flex flex-nowrap py-3 px-4 pr-10 rounded-lg border border-black/15 dark:border-white/20 hover:bg-black/5 dark:hover:bg-white/5 hover:text-black dark:hover:text-white transition-colors duration-300 ease-in-out">
-  <div class="flex flex-col flex-1 truncate">
+<a
+  href={`/${entry.collection}/${entry.id}`}
+  class="group relative flex flex-nowrap rounded-lg border border-black/15 px-4 py-3 pr-10 transition-colors duration-300 ease-in-out hover:bg-black/5 hover:text-black dark:border-white/20 dark:hover:bg-white/5 dark:hover:text-white"
+>
+  <div class="flex flex-1 flex-col truncate">
+    {
+      showMeta && (
+        <div class="mb-0.5 text-xs">
+          <time datetime={entry.data.date.toISOString()}>
+            {entry.data.date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+          </time>
+          <span aria-hidden="true"> &bull; </span>
+          {readingTime(entry.body ?? "")}
+          {tags.length > 0 && (
+            <>
+              <span aria-hidden="true"> &bull; </span>
+              <span class="sr-only">Tags: </span>
+              {tags.join(", ")}
+            </>
+          )}
+        </div>
+      )
+    }
     <div class="font-semibold">
       {entry.data.title}
     </div>
@@ -17,11 +42,22 @@ const { entry } = Astro.props;
       {entry.data.description}
     </div>
   </div>
-  <svg 
-    xmlns="http://www.w3.org/2000/svg" 
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    class="absolute top-1/2 right-2 -translate-y-1/2 size-5 stroke-2 fill-none stroke-current">
-    <line x1="5" y1="12" x2="19" y2="12" class="translate-x-3 group-hover:translate-x-0 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-in-out" />
-    <polyline points="12 5 19 12 12 19" class="-translate-x-1 group-hover:translate-x-0 transition-transform duration-300 ease-in-out" />
+    aria-hidden="true"
+    class="absolute top-1/2 right-2 size-5 -translate-y-1/2 fill-none stroke-current stroke-2"
+  >
+    <line
+      x1="5"
+      y1="12"
+      x2="19"
+      y2="12"
+      class="translate-x-3 scale-x-0 transition-transform duration-300 ease-in-out group-hover:translate-x-0 group-hover:scale-x-100"
+    ></line>
+    <polyline
+      points="12 5 19 12 12 19"
+      class="-translate-x-1 transition-transform duration-300 ease-in-out group-hover:translate-x-0"
+    ></polyline>
   </svg>
 </a>

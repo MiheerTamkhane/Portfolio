@@ -2,43 +2,43 @@ import type { Site, Metadata, Socials } from "@types";
 
 export const SITE: Site = {
   NAME: "Miheer",
+  FULL_NAME: "Miheer Tamkhane",
+  ROLE: "Full-Stack Software Engineer",
   EMAIL: "miheertamkhane@gmail.com",
   NUM_POSTS_ON_HOMEPAGE: 3,
-  NUM_WORKS_ON_HOMEPAGE: 3,
-  NUM_PROJECTS_ON_HOMEPAGE: 5,
+  NUM_PROJECTS_ON_HOMEPAGE: 3,
 };
 
 export const HOME: Metadata = {
-  TITLE: "Portfolio",
-  DESCRIPTION: "Miheer Frontend developer blog and portfolio website.",
+  TITLE: "Miheer Tamkhane — Full-Stack Software Engineer",
+  DESCRIPTION:
+    "Miheer Tamkhane is a full-stack software engineer with a strong frontend foundation in React and JavaScript, building data-heavy product interfaces and the APIs behind them.",
 };
 
 export const BLOG: Metadata = {
   TITLE: "Blog",
-  DESCRIPTION: "A collection of articles on topics I am passionate about.",
+  DESCRIPTION: "Articles on JavaScript, React and what I am learning across the stack.",
 };
 
 export const WORK: Metadata = {
   TITLE: "Work",
-  DESCRIPTION: "Where I have worked and what I have done.",
+  DESCRIPTION: "Where I have worked and what I have done there.",
 };
 
 export const PROJECTS: Metadata = {
   TITLE: "Projects",
-  DESCRIPTION: "A collection of my projects, with links to repositories and demos.",
+  DESCRIPTION: "Projects I have built: the problem, my role, the stack, and links to code and demos.",
 };
 
+/** Header navigation: the three tabs. */
+export const NAV = [
+  { href: "/blog", label: "Blog" },
+  { href: "/work", label: "Work" },
+  { href: "/projects", label: "Projects" },
+] as const;
+
 export const SOCIALS: Socials = [
-  { 
-    NAME: "twitter-x",
-    HREF: "https://twitter.com/markhorn_dev",
-  },
-  { 
-    NAME: "github",
-    HREF: "https://github.com/markhorn-dev"
-  },
-  { 
-    NAME: "linkedin",
-    HREF: "https://www.linkedin.com/in/markhorn-dev",
-  }
+  { NAME: "linkedin", LABEL: "LinkedIn", HREF: "https://www.linkedin.com/in/miheertamkhane/" },
+  { NAME: "github", LABEL: "GitHub", HREF: "https://github.com/MiheerTamkhane" },
+  { NAME: "email", LABEL: "Email", HREF: `mailto:${SITE.EMAIL}` },
 ];

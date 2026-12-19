@@ -4,7 +4,7 @@ description: "Understanding Closures in Javascript."
 date: "July 04 2022"
 ---
 
-Bonjour everyone, I hope you are doing well. In this article, I'm going to write on the very important and one of the most complicated topics of javascript which is ***Closures***. But before we start it's important to you have knowledge of functions and scoping in javascript, which can you read [here](../blog/understanding-functions-in-js/)
+Bonjour everyone, I hope you are doing well. In this article, I'm going to write on the very important and one of the most complicated topics of javascript which is ***Closures***. But before we start it's important to you have knowledge of functions and scoping in javascript, which you can read about in [Understanding Functions in JavaScript](/blog/functions-in-javascript/)
 
 ## What is Closure?
 

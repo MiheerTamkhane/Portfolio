@@ -3,7 +3,6 @@ title: "Accordion in React."
 description: "How to make Accordion Component in React."
 date: "June 24 2022"
 ---
-<!-- ![Astro Sphere Lighthouse Score](/astro-sphere.jpg) -->
 
 Namaste everyone!🙏 Hope you are doing well, today we are going to build an Accordion component in react from scratch and without using any external library.
 

@@ -1,0 +1,59 @@
+---
+/**
+ * Skills grouped by capability, each marked by how it has been used.
+ * Data: src/data/skills.ts (via getSkillGroups()).
+ */
+import { getSkillGroups } from "@lib/data";
+import { SKILL_LEVEL_LABEL, type SkillLevel } from "@data/skills";
+
+const skillGroups = await getSkillGroups();
+
+const levels: SkillLevel[] = ["professional", "practical", "exploring"];
+// Level is shown with a text label AND a marker shape, never colour alone.
+const marker: Record<SkillLevel, string> = {
+  professional: "bg-black border-black dark:bg-white dark:border-white",
+  practical: "border-black dark:border-white",
+  exploring: "border-dashed border-black/60 dark:border-white/60",
+};
+---
+
+<section aria-labelledby="toolkit" class="animate space-y-6">
+  <div class="space-y-2">
+    <h2 id="toolkit" class="text-xl font-semibold text-black dark:text-white">Toolkit</h2>
+    <p>Grouped by what I use it for, and marked by how I've used it.</p>
+    <ul class="flex flex-wrap gap-x-5 gap-y-1 text-sm" aria-label="Legend">
+      {
+        levels.map((level) => (
+          <li class="flex items-center gap-2">
+            <span class:list={["size-2.5 rounded-full border", marker[level]]} aria-hidden="true" />
+            {SKILL_LEVEL_LABEL[level]}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    {
+      skillGroups.map((group) => (
+        <section
+          aria-labelledby={`skills-${group.id}`}
+          class="rounded-lg border border-black/15 px-4 py-3 dark:border-white/20"
+        >
+          <h3 id={`skills-${group.id}`} class="font-semibold text-black dark:text-white">
+            {group.title}
+          </h3>
+          <ul class="mt-3 flex flex-wrap gap-1.5">
+            {group.skills.map((skill) => (
+              <li class="inline-flex items-center gap-1.5 rounded border border-black/15 px-2 py-0.5 text-sm dark:border-white/20">
+                <span class:list={["size-2 rounded-full border", marker[skill.level]]} aria-hidden="true" />
+                {skill.name}
+                <span class="sr-only">({SKILL_LEVEL_LABEL[skill.level]})</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</section>

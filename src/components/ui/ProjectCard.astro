@@ -1,0 +1,81 @@
+---
+/**
+ * Detailed project card for the Projects page, in the site's bordered-card style.
+ * Not an <article>: the global stylesheet gives every <article> blog typography.
+ */
+import Link from "@components/Link.astro";
+import type { Project } from "@lib/data";
+
+type Props = {
+  project: Project;
+};
+
+const { project } = Astro.props;
+const { title, description, problem, contribution, highlight, stack, demoURL, repoURL } = project.data;
+const headingId = `project-${project.id}`;
+
+const details = [
+  { term: "Problem", value: problem },
+  { term: "My role", value: contribution },
+  { term: "Technical detail", value: highlight },
+].filter((d): d is { term: string; value: string } => Boolean(d.value));
+---
+
+<section
+  aria-labelledby={headingId}
+  class="animate space-y-3 rounded-lg border border-black/15 px-4 py-4 sm:px-5 dark:border-white/20"
+>
+  <div>
+    <h2 id={headingId} class="text-lg font-semibold text-black dark:text-white">
+      <a href={`/projects/${project.id}`} class="hover:underline hover:underline-offset-2">{title}</a>
+    </h2>
+    <p class="text-sm">{description}</p>
+  </div>
+
+  {
+    details.length > 0 && (
+      <dl class="space-y-2 text-sm">
+        {details.map((d) => (
+          <div>
+            <dt class="inline font-semibold text-black dark:text-white">{d.term}: </dt>
+            <dd class="inline">{d.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+
+  {
+    stack.length > 0 && (
+      <ul class="flex flex-wrap gap-1.5" aria-label="Technologies">
+        {stack.map((tech) => (
+          <li class="rounded border border-black/15 px-2 py-0.5 text-xs dark:border-white/20">{tech}</li>
+        ))}
+      </ul>
+    )
+  }
+
+  <nav aria-label={`${title} links`} class="flex flex-wrap gap-1 text-sm">
+    <Link href={`/projects/${project.id}`}>read more<span class="sr-only"> about {title}</span></Link>
+    {
+      demoURL && (
+        <>
+          <span aria-hidden="true">/</span>
+          <Link href={demoURL} external>
+            demo<span class="sr-only"> of {title}</span>
+          </Link>
+        </>
+      )
+    }
+    {
+      repoURL && (
+        <>
+          <span aria-hidden="true">/</span>
+          <Link href={repoURL} external>
+            repo<span class="sr-only"> for {title}</span>
+          </Link>
+        </>
+      )
+    }
+  </nav>
+</section>

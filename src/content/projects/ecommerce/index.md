@@ -4,9 +4,15 @@ description: "A E-commerce application for crystals."
 date: "Mar 26 2022"
 demoURL: "https://crystalkart.netlify.app/"
 repoURL: "https://github.com/MiheerTamkhane/crystals-ecom"
+featured: true
+order: 2
+problem: "An online store with the flows a real shop needs: browsing, filtering, cart, wishlist, addresses and checkout."
+contribution: "Built the storefront end to end as a personal project, against a mock REST backend."
+highlight: "The product listing combines price, category and rating filters, and items can move directly between cart and wishlist."
+stack: ["React", "JavaScript", "CSS", "Mock REST backend"]
 ---
 
-# CrystalKart
+
 
 [CrystalKart.com](https://crystalkart.netlify.app/) is a Ecommerce site were you can buy the Curated & Ethically Conscious Collections of Crystals. Which will help you to allow positive, fruitful energy to flow into the body and do away with the negative, toxic energy.
 

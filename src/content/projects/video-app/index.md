@@ -4,9 +4,10 @@ description: "A youtube clone."
 date: "April 17 2022"
 demoURL: "https://stalive.netlify.app/"
 repoURL: "https://github.com/MiheerTamkhane/STAlive-video"
+stack: ["React", "Context API + useReducer", "React Router v6", "Crystal UI"]
 ---
 
-# STAlive video library for best motivational videos
+A video library for the best motivational videos.
 
 
 ## Quick Start
